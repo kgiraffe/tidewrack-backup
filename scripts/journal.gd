@@ -1,9 +1,9 @@
 extends Node
 ## Journal — discovered-logs system (Public Demo scaffold).
 ##
-## Meant to be autoloaded as `Journal`. As the player examines objects, the
-## dialogue "set_flag" hooks will record discovered entries here; the journal
-## screen renders them. Scaffold only: storage + a couple of helpers, no UI yet.
+## Autoloaded as `Journal`. As the player examines objects, the dialogue
+## "set_flag" hooks will record discovered entries here; the journal screen
+## renders them.
 
 signal entry_added(id: String)
 
@@ -23,4 +23,21 @@ func entries() -> Array[String]:
 
 func has(id: String) -> bool:
 	return id in _entries
-# TODO(demo): persist entries through GameState.save_game() and add the reader UI.
+
+
+func clear() -> void:
+	_entries.clear()
+
+
+func restore(raw: Variant) -> void:
+	_entries.clear()
+	if typeof(raw) != TYPE_ARRAY:
+		return
+
+	for value in raw:
+		if typeof(value) != TYPE_STRING:
+			continue
+		var id: String = value
+		if id.is_empty() or id in _entries:
+			continue
+		_entries.append(id)
