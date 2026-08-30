@@ -11,7 +11,7 @@ var _entries: Array[String] = []
 
 
 func discover(id: String) -> void:
-	if id in _entries:
+	if id.is_empty() or id in _entries:
 		return
 	_entries.append(id)
 	entry_added.emit(id)
